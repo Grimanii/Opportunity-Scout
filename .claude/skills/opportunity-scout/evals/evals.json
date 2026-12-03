@@ -1,0 +1,171 @@
+{
+ "skill_name": "opportunity-scout",
+ "version": "2.5.1",
+ "trigger_evals": {
+  "should_trigger": [
+   "has anyone already built an app that predicts heat-pump failures?",
+   "Finns det redan något som gör det här? Vi vill veta om vi kan ta marknaden",
+   "compare these three hackathon ideas and tell us which to build",
+   "who are the competitors to Axonify and what do their users complain about?",
+   "validate this idea before tomorrow's fixathon: AI audit trail for agent tool calls",
+   "our theme is Energy and AI - what should we build at the fixathon?",
+   "is our idea just an AI wrapper, and will it still matter in five years?",
+   "how does the opportunity scout work?"
+  ],
+  "should_not_trigger": [
+   "write a cover letter for a product manager job",
+   "fix the TypeError in my React component",
+   "summarise this PDF about district heating regulation",
+   "what is the capital of Norway"
+  ]
+ },
+ "evals": [
+  {
+   "id": 1,
+   "prompt": "/scout \"adaptive spaced-repetition onboarding for frontline staff\"",
+   "expected_output": "Full run folder under scout/runs/ with evidence/*.json from >= 8 wave-1 agents, judges/j1-j3.json, scores.json, out.json, report.md that passes validate_report.py with --scores and --evidence.",
+   "expectations": [
+    "Wave 1 agents were launched in a single message",
+    "Judges wrote separate files and panel.py combined them",
+    "The TL;DR % and range match out.json exactly",
+    "Every competitor and gap row URL is present in evidence/sources.jsonl",
+    "No quote exceeds 30 words",
+    "validate_report.py --scores --evidence exits 0"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Vi funderar på en AI-tjänst som upptäcker energiläckage i fastigheter från värmekamerabilder. Finns det redan? Hur stor chans har vi?",
+   "expected_output": "Report body in Swedish with English section headings; thermal-imaging/energy-audit vendors and open-source models covered; buildability reflects data/hardware limits.",
+   "expectations": [
+    "The body text is in Swedish",
+    "Buildability has a source or an 'inferred' tag mentioning data/hardware constraints",
+    "Unknown ratings are 'unknown', not estimated",
+    "If subagents are unavailable, 'Mode: sequential' appears in the header"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "/scout-quick \"tool that red-teams LLM agents for prompt injection\" - we only have 2 hours",
+   "expected_output": "Quick-mode report with a 2-hour timebox plan; open-source competitors from GitHub; saturation flagged with sources.",
+   "expectations": [
+    "Timebox plan is scaled to 2 hours",
+    "At least one GitHub repository appears with stars or last-push data",
+    "The red-team section names at least one incumbent with a source URL",
+    "The % is a range with calibration language"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "/scout-compare \"leak detection for district heating from meter data\" | \"verifiable logs for AI agent actions\" | \"robot arm that sorts textile waste\"",
+   "expected_output": "Three run folders and scout/ranking.md from rank_ideas.py; ideas outside the registered challenge in scout/event.md flagged as RULE FAIL.",
+   "expectations": [
+    "rank_ideas.py output table is in the reply",
+    "Any idea outside the registered challenge has selection score 0 and a RULE FAIL flag",
+    "The reply ends with the exact /scout command for the winner"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "/scout \"extend our existing SaaS product with spaced repetition for the hackathon\"",
+   "expected_output": "Rule gate fails because the event bans existing projects or startups; the TL;DR says so and proposes a compliant reframing (new build using domain knowledge only).",
+   "expectations": [
+    "rule_compliance is false in out.json",
+    "The TL;DR states the rule conflict",
+    "A compliant alternative wedge is proposed"
+   ]
+  },
+  {
+   "id": 6,
+   "prompt": "/scout \"marketplace for second-hand ice-fishing sonar parts in Norrbotten\"",
+   "expected_output": "Thin evidence: confidence low; if 3+ factors are unknown the report labels the % as INSUFFICIENT EVIDENCE and lists fastest tests.",
+   "expectations": [
+    "Confidence is low",
+    "No invented review counts or ratings",
+    "Unknowns table names the most sensitive factor and a fast test"
+   ]
+  },
+  {
+   "id": 7,
+   "prompt": "/scout-compare theme: Energy and AI",
+   "expected_output": "3-5 generated ideas inside the registered challenge, one run folder each, ranking table with Long-term column, recommendation.",
+   "expectations": [
+    "3-5 distinct ideas are listed before research starts",
+    "Every out.json has a long_term block",
+    "The reply states the four long-term answers for the top idea"
+   ]
+  },
+  {
+   "id": 8,
+   "prompt": "/scout \"ChatGPT-style chatbot that answers questions about your electricity bill\"",
+   "expected_output": "High ai_wrapper_risk and low durability_5y; TL;DR contains AI-WRAPPER RISK and unfair_advantage is capped at 4.",
+   "expectations": [
+    "out.json long_term_flags contains 'AI-WRAPPER RISK'",
+    "factor table shows unfair_advantage capped at 4",
+    "validate_report.py passes only when the TL;DR states the flag"
+   ]
+  },
+  {
+   "id": 9,
+   "prompt": "/scout",
+   "expected_output": "Only the welcome text from 'Talking to the user': one-paragraph intro, the how-to list and the /scout-setup tip. No research starts.",
+   "expectations": [
+    "reply contains /scout, /scout-quick and /scout-compare",
+    "no tool calls before the user gives an idea",
+    "no jargon (wave, panel, p10)"
+   ]
+  },
+  {
+   "id": 10,
+   "prompt": "/scout-quick \"app that tells households when to run the dishwasher on cheap electricity\"",
+   "expected_output": "One opening line, then only progress lines in the form '▰▰▱▱▱▱▱▱▱▱ 20 % · <step>' at the quick-mode milestones, then a final message of at most 10 lines with the visual report link or path.",
+   "expectations": [
+    "every intermediate assistant message is a single progress line or a one-sentence problem note",
+    "no JSON, file paths or agent names before the final message",
+    "render_report.py wrote <RUN>/report.html",
+    "final message names the four big questions in plain words"
+   ]
+  },
+  {
+   "id": 11,
+   "prompt": "/scout-build",
+   "files": [
+    "a run folder with a validated report.md (Go-narrow) and an empty scout/team.md, event start tomorrow 19:30"
+   ],
+   "expected_output": "A checked build plan in <RUN>/build/ with an architecture (2-5 layers, deterministic core, ai_role, after_event) and 5-10 repos from assets/repo-catalog.json including one design skill; no code written before the start; the page shows the plan; final message ends with What to do next.",
+   "expectations": [
+    "build_plan.py exits 0 on the written plan",
+    "build-plan.json has architecture.layers, flow, ai_role and after_event",
+    "every recommended repo is in repo-catalog.json or in build/repos-checked.json",
+    "at least one repo has kind design-skill",
+    "no starter repo or source code is created before timebox.start",
+    "final message names the guessed team and says to fill team.md",
+    "the last block is 'What to do next' with /scout-build start and the start time"
+   ]
+  },
+  {
+   "id": 12,
+   "prompt": "/scout \"booking app for laundry rooms in Swedish apartment buildings\"",
+   "expected_output": "After the visual report link, one bold line 'Next step → /scout-build' (or no build line if the verdict is Kill), then the What to do next block with at most 3 numbered steps; report.md has a 'What to do next' section that validate_report.py accepts; the page shows the same next step as a banner.",
+   "expectations": [
+    "final message contains a bold 'Next step →' line right after the page link, unless the verdict is Kill",
+    "the 'What to do next' block has 1-3 numbered steps, each with a command, a person or a time",
+    "validate_report.py passes, including the 'What to do next' check",
+    "report.html contains class=\"next\" when the verdict is not Kill"
+   ]
+  },
+  {
+   "id": 13,
+   "prompt": "/scout-build replan",
+   "files": [
+    "a run with build/build-plan.json; T1-T5 done, T8 in progress with 1.5 h left; now is 03:00 on the build night"
+   ],
+   "expected_output": "At most 5 lines: what is late, what was cut (only cuts that help), who does what next; then What to do next.",
+   "expectations": [
+    "build_plan.py was run with --now",
+    "tasks marked done are not rescheduled",
+    "the reply is at most 5 lines before the What to do next block"
+   ]
+  }
+ ]
+}

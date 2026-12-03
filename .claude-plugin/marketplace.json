@@ -1,0 +1,14 @@
+{
+  "name": "opportunity-scout-kit",
+  "owner": {
+    "name": "OriginLMS AB"
+  },
+  "plugins": [
+    {
+      "name": "opportunity-scout",
+      "source": "./",
+      "description": "Opportunity Scout: check an idea before you build it, with parallel research agents, honest scoring and a team build plan."
+    }
+  ],
+  "description": "Opportunity Scout kit: one plugin for evidence-backed hackathon and startup idea validation."
+}

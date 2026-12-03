@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Opportunity Scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#141414;--mute:#5d5d5d;--rule:#e4e4e4;--panel:#f5f5f4;--accent:#ff4a1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d0b;--ink:#f3eee9;--mute:#b4aaa2;--rule:#3a2f2a;--panel:#1d1612;--accent:#ff6a43}}
+:root[data-theme="dark"]{--bg:#120d0b;--ink:#f3eee9;--mute:#b4aaa2;--rule:#3a2f2a;--panel:#1d1612;--accent:#ff6a43}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2{font-family:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,72px)}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:20px;margin-top:16px}
+.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.gets div{background:var(--panel);padding:16px 18px;border-radius:4px;border-left:3px solid var(--accent)}
+.gets b{display:block;margin-bottom:2px}
+.progress{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--panel);padding:10px 14px;border-radius:4px;overflow-x:auto;white-space:nowrap}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;border-top:3px solid var(--ink)}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:38px;line-height:1;color:var(--accent)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:var(--panel);padding:1px 6px;border-radius:3px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:8px}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 12px 9px 0;vertical-align:top}
+td:last-child{white-space:nowrap;color:var(--mute)}
+.note{color:var(--mute);font-size:15px}
+@media(max-width:640px){.gets{grid-template-columns:1fr}table{font-size:15px}td:last-child{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Check your idea <span>before</span> you build it.</h1>
+    <p class="lead">Opportunity Scout is a helper for Claude Code. Describe an idea in one sentence, and about 30 minutes later you know whether it is worth your weekend.</p>
+    <div class="gets">
+      <div><b>Who already does it</b>and what their users complain about, with links to the reviews.</div>
+      <div><b>Your chance of real customers</b>within a year, shown as a range, plus how well it fits the hackathon.</div>
+      <div><b>Four honest answers</b>Is this a real problem? Just an AI wrapper? Will it scale? Still valuable in 5 years?</div>
+      <div><b>What to build first</b>a 2-minute demo script, and the signs that mean you should stop.</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><div><b>Install it once.</b><p>Open your team's project folder in a terminal and run <code>bash path/to/opportunity-scout-kit/install.sh .</code></p></div></li>
+      <li><div><b>Tell it about your team (10 minutes, once).</b><p>Start Claude Code by typing <code>claude</code>, then type <code>/scout-setup</code> and answer the questions. Without this, it has to guess how well you can reach buyers.</p></div></li>
+      <li><div><b>Ask about your idea.</b><p>Type <code>/scout "an app that ..."</code>, or just write "Is this worth building: ...".</p></div></li>
+      <li><div><b>Read the result.</b><p>You get a short summary in the chat and a visual report page with everything it found. Both end with <b>What to do next</b>: at most 3 steps, with the exact command.</p></div></li>
+      <li><div><b>Make the build plan.</b><p>Type <code>/scout-build</code>. You get how the parts fit together, checked open-source repos (including design skills such as Impeccable or Apple-style design for your coding agent), who does what first and a timeline. When the build starts, <code>/scout-build start</code> creates the starter repo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What you can type</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>You type</th><th>You get</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td><code>/scout "your idea"</code></td><td>A full check of one idea</td><td>about 30 min</td></tr>
+        <tr><td><code>/scout-quick "your idea"</code></td><td>A quick check</td><td>about 12 min</td></tr>
+        <tr><td><code>/scout-compare "idea A" | "idea B"</code></td><td>Several ideas ranked side by side</td><td>about 20 min</td></tr>
+        <tr><td><code>/scout-compare theme: Energy and AI</code></td><td>Ideas for a theme, ranked</td><td>about 25 min</td></tr>
+        <tr><td><code>/scout-build</code></td><td>The build plan: architecture, checked open-source repos, who does what, timeline</td><td>10 min</td></tr>
+        <tr><td><code>/scout-pitch</code></td><td>A pitch script and answers to likely judge questions</td><td>5 min</td></tr>
+        <tr><td><code>/scout-setup</code></td><td>Tell it about your team and the event</td><td>10 min</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>What the chat looks like while it works</h2>
+    <p>No wall of text. You see one short line at each step:</p>
+    <p class="progress">▰▰▰▰▰▱▱▱▱▱ 50 % · Reading reviews of the 6 closest competitors (about 10 min left)</p>
+    <p class="note">The percentages in the report are careful estimates, not promises. Every fact links to where it was found; anything without a link is marked as a guess. Technical details are in README.md.</p>
+  </div>
+</section>
+</body>
+</html>

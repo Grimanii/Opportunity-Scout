@@ -1,0 +1,214 @@
+{
+  "space_definition": "Win a defensible foothold in the wedge (AI-generated, adaptive spaced-repetition reinforcement for week-1 frontline hires, delivered by link/SMS alongside an existing LMS): >=10 paying customers or 3 committed pilots within 12 months, if a small team pursued it full-time.",
+  "base_rate": 0.1,
+  "evidence": {
+    "reviews_read": 150,
+    "source_types": 5
+  },
+  "competitors": [
+    {
+      "name": "Axonify",
+      "type": "direct",
+      "closeness": 9,
+      "rating": 4.6,
+      "rating_scale": 5,
+      "review_count": 28524,
+      "momentum": 6,
+      "complaint_severity": 6,
+      "price": "quote only; a reviewer calls price the biggest hurdle",
+      "top_complaint": "Admin setup/config time-consuming; veterans can't test out of repetitive daily questions",
+      "sources": [
+        "https://apps.apple.com/us/app/axonify-mobile/id599679030",
+        "https://www.capterra.com/p/130669/Axonify/reviews/"
+      ]
+    },
+    {
+      "name": "Qstream",
+      "type": "direct",
+      "closeness": 7,
+      "rating": 4.5,
+      "rating_scale": 5,
+      "review_count": 149,
+      "momentum": 4,
+      "complaint_severity": 5,
+      "price": "unknown (listed $0.01 placeholder)",
+      "top_complaint": "Question authoring via Word docs is time-consuming; reports hard to understand",
+      "sources": [
+        "https://www.g2.com/products/qstream/reviews"
+      ]
+    },
+    {
+      "name": "Amplifire",
+      "type": "direct",
+      "closeness": 7,
+      "rating": null,
+      "rating_scale": 5,
+      "review_count": 23,
+      "momentum": 3,
+      "complaint_severity": 5,
+      "price": "unknown",
+      "top_complaint": "Writing good questions/distractors is the hardest part; SCORM steps",
+      "sources": [
+        "https://www.capterra.com/p/172059/Amplifire/reviews/"
+      ]
+    },
+    {
+      "name": "SC Training (ex-EdApp)",
+      "type": "direct",
+      "closeness": 6,
+      "rating": 4.7,
+      "rating_scale": 5,
+      "review_count": 6,
+      "momentum": 5,
+      "complaint_severity": null,
+      "price": "free up to 10 learners; $5/user/mo Premium (Capterra FAQ)",
+      "top_complaint": "too few reviews to find a pattern",
+      "sources": [
+        "https://www.capterra.com/p/175891/Ed/reviews/"
+      ]
+    },
+    {
+      "name": "TalentCards",
+      "type": "direct",
+      "closeness": 6,
+      "rating": null,
+      "rating_scale": 5,
+      "review_count": 22,
+      "momentum": null,
+      "complaint_severity": 4,
+      "price": "unknown (pricing page not read)",
+      "top_complaint": "Admin functions lag learner UX; character limits on questions",
+      "sources": [
+        "https://www.capterra.com/p/172393/Talentcards/reviews/"
+      ]
+    },
+    {
+      "name": "Arist",
+      "type": "adjacent",
+      "closeness": 6,
+      "rating": 4.8,
+      "rating_scale": 5,
+      "review_count": 37,
+      "momentum": null,
+      "complaint_severity": 3,
+      "price": "unknown",
+      "top_complaint": "Learners forget the daily lesson; text not right for every topic",
+      "sources": [
+        "https://www.g2.com/products/arist/reviews"
+      ]
+    },
+    {
+      "name": "eduMe",
+      "type": "adjacent",
+      "closeness": 5,
+      "rating": null,
+      "rating_scale": 5,
+      "review_count": 12,
+      "momentum": null,
+      "complaint_severity": 4,
+      "price": "unknown; one reviewer: a bit more costly",
+      "top_complaint": "Hard to create better tests after lessons; notifications",
+      "sources": [
+        "https://www.capterra.com/p/178862/EduMe/reviews/"
+      ]
+    },
+    {
+      "name": "7taps",
+      "type": "adjacent",
+      "closeness": 4,
+      "rating": null,
+      "rating_scale": 5,
+      "review_count": 12,
+      "momentum": null,
+      "complaint_severity": 2,
+      "price": "unknown; one reviewer: Pro a little expensive",
+      "top_complaint": "Analytics could be more detailed; limited formatting",
+      "sources": [
+        "https://www.capterra.com/p/228694/7taps/reviews/"
+      ]
+    },
+    {
+      "name": "Anki (+FSRS)",
+      "type": "open-source",
+      "closeness": 3,
+      "rating": null,
+      "rating_scale": 5,
+      "review_count": null,
+      "momentum": 8,
+      "complaint_severity": null,
+      "price": "free (desktop)",
+      "top_complaint": "built for self-learners, no admin/onboarding layer (inferred)",
+      "sources": [
+        "https://github.com/ankitects/anki",
+        "https://github.com/open-spaced-repetition/fsrs4anki"
+      ]
+    }
+  ],
+  "factors": {
+    "gap_severity": {
+      "score": 5.5,
+      "uncertainty": 1.5,
+      "evidence": "Authoring burden recurs across 3 vendors (Qstream, Amplifire, Axonify); learners complain of repetitive questions and no test-out (App Store, Reddit titles); red-team: lowered 6 -> 5.5 because admin-side review severity is only ~3.3 and Axonify keeps 4.6 stars from 28.5k learner ratings",
+      "source": "https://www.g2.com/products/qstream/reviews"
+    },
+    "distribution": {
+      "score": 4,
+      "uncertainty": 2.0,
+      "evidence": "inferred: buyers are enterprise retail/hospitality L&D; incumbents already sell there; no warm channel assumed for a generic team",
+      "source": ""
+    },
+    "open_space": {
+      "score": "auto",
+      "uncertainty": 1.0,
+      "evidence": "",
+      "source": ""
+    },
+    "unfair_advantage": {
+      "score": 4,
+      "uncertainty": 2.0,
+      "evidence": "inferred: LLM question generation is becoming standard (SC Training lists AI course creation); edge must come from data or channel",
+      "source": "https://www.capterra.com/p/175891/Ed/reviews/"
+    },
+    "buildability": {
+      "score": 8,
+      "uncertainty": 1.0,
+      "evidence": "Open-source FSRS scheduler (MIT) + LLM question generation from an SOP + link delivery is feasible in 24 h",
+      "source": "https://github.com/open-spaced-repetition/fsrs4anki"
+    },
+    "switching_ease": {
+      "score": 6,
+      "uncertainty": 1.5,
+      "evidence": "Link/SMS delivery runs alongside an LMS without login (7taps and Arist reviews praise no-app, no-login access)",
+      "source": "https://www.capterra.com/p/228694/7taps/reviews/"
+    }
+  },
+  "hackathon_fit": {
+    "criteria": {
+      "problem_impact": {
+        "weight": 1,
+        "score": 6,
+        "note": "Real, sourced pain, but a business-efficiency problem"
+      },
+      "technical_execution": {
+        "weight": 1,
+        "score": 7,
+        "note": "LLM generation + adaptive scheduler + live pretest"
+      },
+      "demo_wow": {
+        "weight": 1,
+        "score": 7,
+        "note": "SOP PDF in, quiz on a phone in 60 s; veteran tests out live"
+      },
+      "originality": {
+        "weight": 1,
+        "score": 4,
+        "note": "Spaced repetition for training is established (Qstream, Axonify)"
+      },
+      "presentation": {
+        "weight": 1,
+        "score": 7,
+        "note": "Clear before/after with real review quotes"
+      }
+    }
+  }
+}
