@@ -1,6 +1,6 @@
 # Opportunity Scout
 
-**Is your idea worth building?** A skill kit for Claude Code: research agents find who already does it and what their users complain about, independent judges score it, and you get an honest verdict, a build plan and a pitch.
+**Is your idea worth building?** A skill kit for Claude Code: research agents find who already does it and what their users complain about, independent judges score it, and you get an honest verdict, a build plan and a pitch. Made for Jessie and Team, <3
 
 [![Tests](https://github.com/Grimanii/Opportunity-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/Grimanii/Opportunity-Scout/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/badge/release-v2.5.2-ff5a1f)](https://github.com/Grimanii/Opportunity-Scout/releases/latest)
