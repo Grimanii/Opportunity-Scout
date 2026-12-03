@@ -1,6 +1,6 @@
 # Example event profile (a real 24 h fixathon, 4-5 Dec 2026)
 
-**This is only an example.** It shows what a filled-in `scout/event.md` looks like. It describes one past event; for your event, use `/scout-setup event <url>`. Source: https://events.norrsken.org/stockholm-fixathon-2026 (re-read 3 Dec 2026). Full challenge briefs, sub-tracks and data sources are announced at the event; update `scout/event.md` at kickoff with `/scout-setup event`.
+**This is only an example.** It shows what a filled-in `scout/event.md` looks like. It describes one real event (4-5 Dec 2026); for any other event, use `/scout-setup event <url>`. Source: https://events.norrsken.org/stockholm-fixathon-2026 (re-read 3 Dec 2026). Full challenge briefs, sub-tracks and data sources are announced at the event; update `scout/event.md` at kickoff with `/scout-setup event`.
 
 - **Format**: 24 h sprint from idea to working prototype using AI and open tools; teams of 3-4; in person at Norrsken House Stockholm.
 - **Schedule**: doors 17:00 on 4 Dec; stage program 17:30; 18:30 getting ready (optional live demos, expert access, last-minute team changes); builder hours from 19:30 (house open all night); 09:00 check-in on 5 Dec; **11:00-13:00 expert feedback**; **16:00 final submission**; 16:30 demos.

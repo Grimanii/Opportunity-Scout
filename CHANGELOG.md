@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.5.2 (2026-12-03)
+
+Fixes from an external audit of 2.5.1.
+- **Times with a time zone** (`2026-12-04T19:30+01:00`, `...Z`, as `date -Iseconds` writes them) no longer crash `/scout-build`, `/scout-build replan`, the starter repo or the report page. Zoned and plain times can be mixed. An unreadable `--now` (such as "idag 18:00") is now a clear error instead of being ignored.
+- **Fact-check verdicts are read however they are spelled.** "Not found", "NOT_FOUND", "refuted" or "Blocked (403)" now count; before, anything but the exact lowercase words was ignored, so a quote the verifier had rejected could reach a passing report. An unknown verdict now counts as not found (fail closed) and is reported.
+- **Uninstall keeps your own permission rules.** The installer remembers which rules it added and removes only those. Its backup no longer overwrites the install backup (`settings.json.before-uninstall.bak`).
+- **A kit folder you changed is saved before it is replaced or removed**, to `.claude/opportunity-scout-backup/`.
+- Uninstalling a folder that does not exist is an error; installing into a new folder says it created it.
+- The licence now names the right copyright holder (OriginLMS AB).
+- Setup pointed to `references/event-*.md`, which does not exist; it now points to `references/example-event-profile.md`.
+- Smaller: the example event is no longer called a past event, the judge's momentum example matches the agent contract, and a docstring in `panel.py` says what it really does.
+- The repository is now `Grimanii/Opportunity-Scout`; links and the plugin command use the new name. The README says the GitHub tests run once Actions is enabled, rather than claiming they already run.
+- Tests: a new suite (36 checks, one or more per audit finding), and the build-plan fuzz suite now writes times with time zones (it finds the old crash in 39 of 200 runs).
+
 ## 2.5.1 (2026-12-03)
 
 Release clean-up for public distribution.

@@ -41,7 +41,8 @@ jobs:
           PY
       - name: Build
         run: |
-          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export SOURCE_DATE_EPOCH
           python3 -B tools/build_release.py "${TAG#v}" dist
       - name: Test the built zip on Python 3.8, as a user would get it
         run: |

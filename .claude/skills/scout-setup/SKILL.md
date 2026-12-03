@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Run the opportunity-scout skill in **setup mode**. Argument: $ARGUMENTS
 
-- No argument: create `scout/team.md` and `scout/event.md` from the core skill assets if missing (if the user names an event with a profile in the core skill's `references/event-*.md`, prefill from it), then ask for the missing facts in one message and write them.
+- No argument: create `scout/team.md` and `scout/event.md` from the core skill assets if missing (if the user names the event in the core skill's `references/example-event-profile.md`, prefill from it and re-check the event page), then ask for the missing facts in one message and write them.
 - `team`: update only team.md.
 - `event <url>`: fetch the URL and update event.md (challenge briefs, data sources, rules, judging criteria and weights, deadlines). Quote hard rules exactly. Mark anything not found as unknown.
 

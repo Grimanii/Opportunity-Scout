@@ -2,8 +2,8 @@
 
 **Is your idea worth building?** A skill kit for Claude Code: research agents find who already does it and what their users complain about, independent judges score it, and you get an honest verdict, a build plan and a pitch.
 
-[![Tests](https://github.com/Grimanii/ggez/actions/workflows/tests.yml/badge.svg)](https://github.com/Grimanii/ggez/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/badge/release-v2.5.1-ff5a1f)](https://github.com/Grimanii/ggez/releases/latest)
+[![Tests](https://github.com/Grimanii/Opportunity-Scout/actions/workflows/tests.yml/badge.svg)](https://github.com/Grimanii/Opportunity-Scout/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/badge/release-v2.5.2-ff5a1f)](https://github.com/Grimanii/Opportunity-Scout/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-3776ab)](#what-you-need)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill%20%2B%20plugin-d97757)](https://code.claude.com/docs)
@@ -47,7 +47,7 @@ Prefer a page? Open `START-HERE.html` in your browser.
 
 ### Install
 
-**Download** `opportunity-scout-kit-v2.5.1.zip` from the [latest release](https://github.com/Grimanii/ggez/releases/latest) (or clone this repository) and unzip it anywhere. Then pick one option.
+**Download** `opportunity-scout-kit-v2.5.2.zip` from the [latest release](https://github.com/Grimanii/Opportunity-Scout/releases/latest) (or clone this repository) and unzip it anywhere. Then pick one option.
 
 **A. Into one project (recommended).** Run this in a terminal:
 
@@ -68,11 +68,11 @@ The skills and agents go to `~/.claude/`, and `scout/` is created in the current
 **C. As a Claude Code plugin.** Inside Claude Code:
 
 ```
-/plugin marketplace add Grimanii/ggez
+/plugin marketplace add Grimanii/Opportunity-Scout
 /plugin install opportunity-scout@opportunity-scout-kit
 ```
 
-Or use a local copy: `/plugin marketplace add path/to/opportunity-scout-kit`. Plugin commands are prefixed: `/opportunity-scout:scout`, `/opportunity-scout:scout-build` and so on. Plugins cannot add permissions, so expect approval prompts.
+Or use a local copy: `/plugin marketplace add path/to/opportunity-scout-kit`. Plugin commands are prefixed: `/opportunity-scout:scout`, `/opportunity-scout:scout-build` and so on. A plugin can't add permission rules to your settings, so expect approval prompts.
 
 **Check it worked:** start `claude` in the project, accept the folder trust prompt, type `/agents` (7 `scout-*` agents) and `/scout` (the commands appear).
 
@@ -113,8 +113,8 @@ Or use a local copy: `/plugin marketplace add path/to/opportunity-scout-kit`. Pl
 
 ### Update or remove
 
-- **Update:** run `install.sh` from the new kit the same way. Kit files are replaced; your `scout/team.md`, `scout/event.md`, results in `scout/runs/` and your own settings are kept.
-- **Remove:** `bash install.sh --uninstall path/to/your-project` (or `--uninstall --personal`). It removes only the kit's own skills, agents and permissions; your `scout/` folder stays.
+- **Update:** run `install.sh` from the new kit the same way. Kit files are replaced; a kit folder you changed is copied to `.claude/opportunity-scout-backup/` first. Your `scout/team.md`, `scout/event.md`, results in `scout/runs/` and your own settings are kept.
+- **Remove:** `bash install.sh --uninstall path/to/your-project` (or `--uninstall --personal`). It removes only the kit's own skills and agents and the permission rules the installer added (rules you had before stay); your `scout/` folder stays.
 
 ## For technical users
 
@@ -158,7 +158,7 @@ render_report.py -> report.html (compare mode: scout/overview.html)
 
 ### Tests
 
-`python3 tests/run_all.py` runs everything (about a minute, no network, cleans up after itself): the selftest, four regression suites (144 checks) and two fuzz suites (120 broken runs and 200 broken build plans). Every suite passes on Python 3.8 and 3.13. On GitHub, every push and pull request runs them on Python 3.8 and 3.13, tests `install.sh` with the system bash on Linux and macOS (bash 3.2), and checks that the release build is reproducible.
+`python3 tests/run_all.py` runs everything (about a minute, no network, cleans up after itself): the selftest, five regression suites (180 checks) and two fuzz suites (120 broken runs and 200 broken build plans). Every suite passes on Python 3.8 and 3.13. The GitHub workflow `.github/workflows/tests.yml` is set up to run them on every push and pull request (Python 3.8 and 3.13), to test `install.sh` with the system bash on Linux and macOS (bash 3.2), and to check that the release build is reproducible; GitHub Actions must be enabled for the repository.
 
 ### Troubleshooting
 

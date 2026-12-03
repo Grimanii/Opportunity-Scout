@@ -23,7 +23,7 @@ Score with the rubric anchors:
 Output (write with the Write tool to OUTPUT_FILE):
 ```json
 {"judge": "<id>",
- "competitors": [{"name": "", "closeness": 0, "momentum": 0, "complaint_severity": 0, "reason": ""}],
+ "competitors": [{"name": "", "closeness": 0, "momentum": "0-10 or unknown", "complaint_severity": "0-10 or unknown", "reason": ""}],
  "factors": {"gap_severity": {"score": 0, "uncertainty": 1.5, "evidence": "", "source": ""},
              "distribution": {}, "unfair_advantage": {}, "buildability": {}, "switching_ease": {},
              "open_space": {"score": "auto"}},

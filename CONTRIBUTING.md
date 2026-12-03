@@ -4,7 +4,7 @@ Thanks for helping. Bug reports, ideas and pull requests are all welcome.
 
 ## Report a bug or ask for something
 
-Open an [issue](https://github.com/Grimanii/ggez/issues/new/choose) and pick a template. For a bug, the most useful things are:
+Open an [issue](https://github.com/Grimanii/Opportunity-Scout/issues/new/choose) and pick a template. For a bug, the most useful things are:
 
 - the command you typed (for example `/scout "an app that ..."`),
 - what you expected and what happened,

@@ -5,7 +5,7 @@ license: Apache-2.0 (see LICENSE.txt)
 compatibility: "Best in Claude Code (parallel named subagents in .claude/agents, Python 3 stdlib scripts). Works in Claude.ai with code execution and web search in sequential mode. Needs web access."
 metadata:
   author: OriginLMS AB
-  version: "2.5.1"
+  version: "2.5.2"
 ---
 
 # Opportunity Scout
@@ -244,7 +244,7 @@ Read `state.json` of the latest run, list what exists (evidence, judges, out.jso
 
 ## Setup mode
 
-Copy `assets/team-profile.md` to `scout/team.md` and `assets/event-template.md` to `scout/event.md` if missing (if the user names an event that has a profile in `references/event-*.md`, prefill from it). Ask the user for the facts in one message (team skills, warm access, assets, registered challenge, judging criteria if announced), then write them. With an event URL as argument, fetch it and fill event.md.
+Copy `assets/team-profile.md` to `scout/team.md` and `assets/event-template.md` to `scout/event.md` if missing (`references/example-event-profile.md` shows a filled-in example; if the user names that event, prefill from it and re-check the page). Ask the user for the facts in one message (team skills, warm access, assets, registered challenge, judging criteria if announced), then write them. With an event URL as argument, fetch it and fill event.md.
 
 ## Gotchas
 
