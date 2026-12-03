@@ -24,6 +24,7 @@ import sys
 
 sys.dont_write_bytecode = True  # keep the installed skill folder free of __pycache__
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from normalize import parse_time  # noqa: E402
 try:
     from rank_ideas import selection  # same formula as the ranking table
 except Exception:  # pragma: no cover - rank_ideas missing or broken
@@ -315,10 +316,7 @@ KIND_LABEL = {"design-skill": "Design skill (for your coding agent)", "ui": "Int
 
 
 def when(s):
-    try:
-        return datetime.fromisoformat(str(s).strip())
-    except (TypeError, ValueError):
-        return None
+    return parse_time(s)  # time zones allowed: converted to local time
 
 
 def clock(start, h):

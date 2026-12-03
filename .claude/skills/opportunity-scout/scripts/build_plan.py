@@ -21,6 +21,10 @@ import re
 import sys
 from datetime import datetime, timedelta
 
+sys.dont_write_bytecode = True  # keep the installed skill folder free of __pycache__
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from normalize import parse_time  # noqa: E402
+
 MILESTONES = ["skeleton", "real", "proof", "freeze", "polish", "demo"]
 AFTER_FREEZE_OK = {"polish", "demo"}
 DATA_STATUS = {"verified", "needs-key", "partner", "blocked", "unchecked", "synthetic"}
@@ -166,10 +170,7 @@ def num(x):
 
 
 def when(s):
-    try:
-        return datetime.fromisoformat(str(s).strip())
-    except (TypeError, ValueError):
-        return None
+    return parse_time(s)  # time zones allowed: '+01:00' and 'Z' are converted to local time
 
 
 def clock(start, h):
@@ -296,6 +297,8 @@ def main():
         sys.exit(1)
 
     now = when(a.now) if a.now else None
+    if a.now and not now:
+        sys.exit(f"--now must be an ISO time such as 2026-12-04T21:30 (got {a.now!r})")
     now_h = 0.0
     if now and start:
         now_h = (now - start).total_seconds() / 3600
