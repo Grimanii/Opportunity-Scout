@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Release builds (tools/build_release.py)
+dist/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+
+# Installer backups and local Claude Code settings
+*.bak
+.claude/settings.local.json
+
+# Results of your own runs, if you use the scout inside this repo
+scout/runs/
+scout/overview.html

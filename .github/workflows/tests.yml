@@ -1,0 +1,75 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suites:
+    name: Test suites (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python ${{ matrix.python }}
+        run: uv python install ${{ matrix.python }}
+      - name: Run every suite
+        run: uv run --no-project --python ${{ matrix.python }} python -I -B tests/run_all.py
+
+  installer:
+    name: Installer (${{ matrix.os }}, system bash)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        if: runner.os == 'Linux'
+        run: shellcheck install.sh
+      - name: Install, update and uninstall with /bin/bash
+        shell: /bin/bash -e {0}
+        run: |
+          /bin/bash --version | head -1
+          P="$RUNNER_TEMP/project"
+          /bin/bash ./install.sh "$P"
+          test -f "$P/.claude/skills/opportunity-scout/SKILL.md"
+          test "$(ls "$P"/.claude/agents/scout-*.md | wc -l | tr -d ' ')" = 7
+          (cd "$P" && python3 -B .claude/skills/opportunity-scout/scripts/selftest.py | tail -1)
+          echo "my notes" > "$P/scout/team.md"
+          /bin/bash ./install.sh "$P" | grep -q "kept your scout/team.md"
+          grep -q "my notes" "$P/scout/team.md"
+          /bin/bash ./install.sh --uninstall "$P"
+          test ! -e "$P/.claude/skills/opportunity-scout"
+          grep -q "my notes" "$P/scout/team.md"
+          echo "Installer OK"
+
+  release-build:
+    name: Release build is reproducible
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build twice and compare
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          python3 -B tools/build_release.py "$V" dist/a
+          python3 -B tools/build_release.py "$V" dist/b
+          diff dist/a/SHA256SUMS.txt dist/b/SHA256SUMS.txt
+          ! unzip -l dist/a/*.zip | grep -E '\.github/|tools/|__pycache__'

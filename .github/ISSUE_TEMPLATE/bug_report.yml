@@ -1,0 +1,44 @@
+name: Bug report
+description: Something didn't work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you typed, what you expected, and what happened instead.
+      placeholder: |
+        I typed /scout-build and expected a build plan, but ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The last lines of the chat or the error. Leave out anything private.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      description: From README.md or .claude-plugin/plugin.json
+      placeholder: "2.5.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - install.sh into a project
+        - install.sh --personal
+        - Claude Code plugin
+        - .skill file in Claude.ai
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: System
+      description: Operating system, Python version (python3 --version) and Claude Code version (claude --version)
+      placeholder: macOS 15, Python 3.12, Claude Code 2.x

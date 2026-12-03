@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release, for example v2.5.1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.8
+      - name: Check that the tag matches the kit version
+        run: |
+          V="${TAG#v}"
+          python3 - "$V" <<'PY'
+          import json, re, sys
+          v = sys.argv[1]
+          found = {
+              "plugin.json": json.load(open(".claude-plugin/plugin.json"))["version"],
+              "SKILL.md": re.search(r'version:\s*"?([\d.]+)', open(".claude/skills/opportunity-scout/SKILL.md").read()).group(1),
+              "CHANGELOG.md": "present" if f"## {v} " in open("CHANGELOG.md").read() else "missing",
+          }
+          bad = {k: x for k, x in found.items() if x not in (v, "present")}
+          print(found)
+          sys.exit(f"version mismatch for {v}: {bad}" if bad else 0)
+          PY
+      - name: Build
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python3 -B tools/build_release.py "${TAG#v}" dist
+      - name: Test the built zip on Python 3.8, as a user would get it
+        run: |
+          mkdir -p "$RUNNER_TEMP/u" && cd "$RUNNER_TEMP/u"
+          unzip -q "$GITHUB_WORKSPACE"/dist/opportunity-scout-kit-*.zip
+          cd opportunity-scout-kit
+          uv run --no-project --python 3.8 python -I -B tests/run_all.py
+      - name: Release notes from CHANGELOG.md
+        run: |
+          V="${TAG#v}"
+          awk -v v="$V" '$0 ~ "^## "v" " {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          cat >> notes.md <<'MD'
+
+          ### Download
+
+          - **`opportunity-scout-kit-v*.zip`**: the full kit for Claude Code. Unzip it, then run `bash install.sh path/to/your-project`, or open `START-HERE.html`.
+          - **`opportunity-scout-v*.skill`**: the core skill only, for Claude.ai (Settings, Capabilities, Skills).
+          - **`SHA256SUMS.txt`**: check a download with `sha256sum -c SHA256SUMS.txt` (macOS: `shasum -a 256 -c SHA256SUMS.txt`).
+          MD
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip dist/*.skill dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" dist/*.zip dist/*.skill dist/SHA256SUMS.txt \
+              --title "Opportunity Scout $TAG" --notes-file notes.md --verify-tag
+          fi
