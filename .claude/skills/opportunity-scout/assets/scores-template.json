@@ -1,0 +1,125 @@
+{
+  "_comment": "Normally written by merge_evidence.py + panel.py. Hand-fill only in sequential mode without scripts. Replace the Example Co row: score.py refuses to run while it is present.",
+  "idea": "",
+  "space_definition": "A defensible foothold in the wedge: >=10 paying customers or 3 committed pilots within 12 months, if pursued full-time.",
+  "base_rate": 0.1,
+  "evidence": {
+    "reviews_read": 0,
+    "source_types": 0
+  },
+  "competitors": [
+    {
+      "name": "Example Co",
+      "type": "direct",
+      "closeness": 7,
+      "rating": 4.3,
+      "rating_scale": 5,
+      "rating_min": 1,
+      "review_count": 120,
+      "momentum": 6,
+      "complaint_severity": 5,
+      "price": "unknown",
+      "top_complaint": "short paraphrase of the most repeated complaint",
+      "sources": [
+        "https://example.com/reviews"
+      ]
+    }
+  ],
+  "factors": {
+    "gap_severity": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "distribution": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "open_space": {
+      "score": "auto",
+      "uncertainty": 1.0,
+      "evidence": "",
+      "source": ""
+    },
+    "unfair_advantage": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "buildability": {
+      "score": null,
+      "uncertainty": 1.0,
+      "evidence": "",
+      "source": ""
+    },
+    "switching_ease": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    }
+  },
+  "hackathon_fit": {
+    "criteria": {
+      "works_on_real_data": {
+        "weight": 1,
+        "score": null,
+        "note": ""
+      },
+      "operational_impact": {
+        "weight": 1,
+        "score": null,
+        "note": ""
+      },
+      "deployability": {
+        "weight": 1,
+        "score": null,
+        "note": ""
+      },
+      "clarity": {
+        "weight": 1,
+        "score": null,
+        "note": ""
+      },
+      "challenge_alignment": {
+        "weight": 1,
+        "score": null,
+        "note": ""
+      }
+    }
+  },
+  "rule_compliance": {
+    "pass": null,
+    "note": ""
+  },
+  "long_term": {
+    "problem_reality": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "ai_wrapper_risk": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "scalability": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    },
+    "durability_5y": {
+      "score": null,
+      "uncertainty": 1.5,
+      "evidence": "",
+      "source": ""
+    }
+  }
+}

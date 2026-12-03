@@ -1,0 +1,50 @@
+{
+ "about": "Open-source repositories the build plan may recommend. Each entry was checked on 'checked': the repository answered git ls-remote and its licence was read from the LICENSE file in the repository (not from a listing site). Re-check with scripts/check_repos.py before an event. Design skills are instruction files for the coding agent: read a skill before installing it.",
+ "checked": "2026-12-03",
+ "repos": [
+  {"repo": "pbakaus/impeccable", "kind": "design-skill", "licence": "Apache-2.0", "install": "npx impeccable install", "use": "Design vocabulary and commands for the coding agent (audit, critique, polish, typography, colour, motion, accessibility); catches typical AI-generated UI mistakes", "when": "polish", "fits": ["web", "react", "next", "vite", "html"]},
+  {"repo": "anthropics/skills", "kind": "design-skill", "licence": "Apache-2.0 (skills/frontend-design/LICENSE.txt; other skills have their own licences)", "install": "/plugin marketplace add anthropics/skills then /plugin install example-skills@anthropic-agent-skills", "use": "Anthropic's frontend-design skill: distinctive, production-grade UI instead of generic defaults", "when": "skeleton", "fits": ["web", "react", "next", "vite", "html"]},
+  {"repo": "nextlevelbuilder/ui-ux-pro-max-skill", "kind": "design-skill", "licence": "MIT", "install": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill then /plugin install ui-ux-pro-max@ui-ux-pro-max-skill", "use": "Searchable design database (styles, palettes, font pairs, UX rules) to pick one coherent look fast", "when": "skeleton", "fits": ["web", "react", "next", "vite", "html", "mobile"]},
+  {"repo": "vercel-labs/agent-skills", "kind": "design-skill", "licence": "MIT", "install": "npx skills add vercel-labs/agent-skills (pick web-design-guidelines)", "use": "web-design-guidelines skill: reviews UI code against 100+ interface, accessibility and UX rules", "when": "polish", "fits": ["web", "react", "next"]},
+  {"repo": "dickwu/apple-design-skill", "kind": "design-skill", "licence": "MIT", "install": "npx skills add dickwu/apple-design-skill", "use": "Apple-style design principles (clarity, deference, depth) made framework-agnostic, for any web or mobile UI", "when": "skeleton", "fits": ["web", "react", "next", "vite", "mobile", "html"]},
+  {"repo": "ehmo/platform-design-skills", "kind": "design-skill", "licence": "MIT", "install": "npx skills add ehmo/platform-design-skills", "use": "Apple Human Interface Guidelines, Material Design 3 and WCAG 2.2 as agent skills", "when": "polish", "fits": ["web", "mobile", "ios", "android"]},
+  {"repo": "raintree-technology/apple-hig-skills", "kind": "design-skill", "licence": "MIT", "install": "see the README; npx hig-doctor . audits a project against the HIG", "use": "Apple HIG as 14 skills plus an audit command, for native iOS/macOS apps", "when": "polish", "fits": ["ios", "macos", "swiftui", "mobile"]},
+
+  {"repo": "shadcn-ui/ui", "kind": "ui", "licence": "MIT", "install": "npx shadcn@latest init", "use": "Copy-in React components you own and restyle; the default for a polished web demo", "fits": ["react", "next", "vite"]},
+  {"repo": "radix-ui/primitives", "kind": "ui", "licence": "MIT", "install": "npm i radix-ui", "use": "Accessible unstyled building blocks (dialogs, menus, tabs) under shadcn/ui", "fits": ["react", "next", "vite"]},
+  {"repo": "tailwindlabs/tailwindcss", "kind": "ui", "licence": "MIT", "install": "npm i tailwindcss", "use": "Utility CSS; fastest way to keep spacing and colour consistent", "fits": ["web", "react", "next", "vite", "html"]},
+  {"repo": "lucide-icons/lucide", "kind": "ui", "licence": "ISC (file also has MIT text)", "install": "npm i lucide-react", "use": "One consistent icon set", "fits": ["web", "react", "next", "vite"]},
+  {"repo": "motiondivision/motion", "kind": "ui", "licence": "MIT", "install": "npm i motion", "use": "Small, purposeful animation (state changes, number count-ups for the proof number)", "fits": ["react", "next", "vite"]},
+  {"repo": "tremorlabs/tremor", "kind": "ui", "licence": "Apache-2.0", "install": "see the README (copy-in components)", "use": "Dashboard components and charts on Tailwind; good for KPI tiles and cost comparisons", "fits": ["react", "next", "vite"]},
+  {"repo": "vercel/next.js", "kind": "app", "licence": "MIT", "install": "npx create-next-app@latest", "use": "Full-stack React app with API routes in one repo", "fits": ["react", "next", "web"]},
+  {"repo": "vitejs/vite", "kind": "app", "licence": "MIT", "install": "npm create vite@latest", "use": "Fastest plain front-end setup when the back end is Python", "fits": ["react", "vite", "web"]},
+  {"repo": "streamlit/streamlit", "kind": "app", "licence": "Apache-2.0", "install": "pip install streamlit", "use": "Data app in pure Python; quickest demo when the team is Python-only", "fits": ["python", "streamlit"]},
+  {"repo": "gradio-app/gradio", "kind": "app", "licence": "Apache-2.0", "install": "pip install gradio", "use": "Input-to-output AI demo in a few lines of Python", "fits": ["python", "gradio"]},
+
+  {"repo": "apache/echarts", "kind": "charts", "licence": "Apache-2.0", "install": "npm i echarts (Python: pip install streamlit-echarts or pyecharts)", "use": "Rich interactive charts, time series and heatmaps", "fits": ["web", "react", "python", "streamlit"]},
+  {"repo": "recharts/recharts", "kind": "charts", "licence": "MIT", "install": "npm i recharts", "use": "Simple React charts", "fits": ["react", "next", "vite"]},
+  {"repo": "observablehq/plot", "kind": "charts", "licence": "ISC", "install": "npm i @observablehq/plot", "use": "Clean exploratory and explanatory charts with little code", "fits": ["web", "html", "react"]},
+  {"repo": "maplibre/maplibre-gl-js", "kind": "maps", "licence": "BSD-3-Clause (file also has MIT text)", "install": "npm i maplibre-gl", "use": "Open map rendering without a paid key", "fits": ["web", "react", "next", "vite"]},
+  {"repo": "visgl/deck.gl", "kind": "maps", "licence": "MIT", "install": "npm i deck.gl (Python: pip install pydeck)", "use": "Large geospatial layers (grids, assets, flows) on a map", "fits": ["web", "react", "python", "streamlit"]},
+
+  {"repo": "anthropics/anthropic-sdk-python", "kind": "ai", "licence": "Apache-2.0", "install": "pip install anthropic", "use": "Official Claude SDK for Python", "fits": ["python", "streamlit", "gradio", "fastapi"]},
+  {"repo": "anthropics/anthropic-sdk-typescript", "kind": "ai", "licence": "Apache-2.0", "install": "npm i @anthropic-ai/sdk", "use": "Official Claude SDK for TypeScript", "fits": ["react", "next", "vite", "node"]},
+  {"repo": "vercel/ai", "kind": "ai", "licence": "Apache-2.0", "install": "npm i ai", "use": "Streaming chat UI and tool calls in Next.js, provider-agnostic", "fits": ["next", "react"]},
+  {"repo": "pydantic/pydantic-ai", "kind": "ai", "licence": "MIT", "install": "pip install pydantic-ai", "use": "Typed, validated model outputs and tools in Python", "fits": ["python", "fastapi"]},
+  {"repo": "modelcontextprotocol/python-sdk", "kind": "ai", "licence": "MIT", "install": "pip install mcp", "use": "Expose your engine as an MCP server so agents can call it (a good after-the-event story)", "fits": ["python"]},
+
+  {"repo": "fastapi/fastapi", "kind": "backend", "licence": "MIT", "install": "pip install fastapi", "use": "Typed Python API between a web front end and the engine", "fits": ["python", "fastapi"]},
+  {"repo": "duckdb/duckdb", "kind": "data", "licence": "MIT", "install": "pip install duckdb", "use": "SQL over CSV/Parquet files on a laptop, no server", "fits": ["python", "node"]},
+  {"repo": "pola-rs/polars", "kind": "data", "licence": "MIT", "install": "pip install polars", "use": "Fast data frames for hourly time series", "fits": ["python"]},
+
+  {"repo": "coin-or/pulp", "kind": "domain-energy", "licence": "MIT", "install": "pip install pulp", "use": "Linear optimisation (schedules, dispatch, cost minimisation) with a bundled solver", "fits": ["python"]},
+  {"repo": "PyPSA/PyPSA", "kind": "domain-energy", "licence": "MIT", "install": "pip install pypsa", "use": "Power system and energy system modelling", "fits": ["python"]},
+  {"repo": "pvlib/pvlib-python", "kind": "domain-energy", "licence": "BSD-3-Clause", "install": "pip install pvlib", "use": "Solar production from location and weather", "fits": ["python"]},
+  {"repo": "EnergieID/entsoe-py", "kind": "domain-energy", "licence": "MIT", "install": "pip install entsoe-py", "use": "ENTSO-E prices, load and generation (needs a free API token)", "fits": ["python"]},
+  {"repo": "open-meteo/open-meteo", "kind": "domain-energy", "licence": "AGPL-3.0", "install": "use the public API at open-meteo.com; do not copy the server code", "use": "Weather forecasts and history (temperature, irradiance)", "fits": ["python", "web"], "copyleft": true},
+  {"repo": "electricitymaps/electricitymaps-contrib", "kind": "domain-energy", "licence": "AGPL-3.0", "install": "use as a reference or via their API; do not copy code into a closed product", "use": "Grid carbon intensity parsers and zone data", "fits": ["python", "web"], "copyleft": true},
+
+  {"repo": "microsoft/playwright", "kind": "demo", "licence": "Apache-2.0", "install": "pip install playwright or npm i -D @playwright/test", "use": "One smoke test of the demo path, and screenshots for slides", "fits": ["web", "python", "react", "next", "vite", "streamlit"]},
+  {"repo": "charmbracelet/vhs", "kind": "demo", "licence": "MIT", "install": "see the README (brew install vhs)", "use": "Scripted terminal recordings for a CLI demo or backup video", "fits": ["cli"]}
+ ]
+}

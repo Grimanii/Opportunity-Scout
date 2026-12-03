@@ -1,0 +1,29 @@
+{
+  "name": "opportunity-scout",
+  "version": "2.5.1",
+  "description": "Check an idea before you build it: competitors, user complaints, your chance of real customers, four long-term questions and what to build first, then a build plan with architecture and checked open-source repos. Plain-language chat with % progress; ends with a visual report page.",
+  "author": {
+    "name": "OriginLMS AB"
+  },
+  "homepage": "https://github.com/Grimanii/ggez",
+  "repository": "https://github.com/Grimanii/ggez",
+  "license": "Apache-2.0",
+  "keywords": [
+    "hackathon",
+    "idea-validation",
+    "competitor-analysis",
+    "market-research",
+    "startup",
+    "claude-code"
+  ],
+  "skills": "./.claude/skills/",
+  "agents": [
+    "./.claude/agents/scout-discovery.md",
+    "./.claude/agents/scout-judge.md",
+    "./.claude/agents/scout-market.md",
+    "./.claude/agents/scout-pains.md",
+    "./.claude/agents/scout-reviews.md",
+    "./.claude/agents/scout-skeptic.md",
+    "./.claude/agents/scout-verifier.md"
+  ]
+}
