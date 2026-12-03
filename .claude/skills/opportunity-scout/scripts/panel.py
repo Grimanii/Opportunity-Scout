@@ -14,8 +14,8 @@ A spread >= 3 points marks the field 'contested'.
 Fail-closed rules (v2.1):
   - quorum: full mode needs 3 valid judges, quick 2, compare 1 (else exit 5,
     unless --allow-partial, which marks the result PARTIAL and lowers confidence)
-  - judge files are validated (scores 0-10, uncertainty 0-5, booleans); invalid
-    values are dropped and reported, never coerced
+  - judge files are validated (scores 0-10, uncertainty 0-5, booleans); a number in
+    text ("7/10") and yes/no words are read, anything else is dropped and reported
   - a competitor no judge scored keeps closeness null (UNKNOWN), never 0 and
     never the researcher's hint
   - rule compliance is PASS only if every judge passes every required check

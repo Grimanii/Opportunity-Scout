@@ -29,6 +29,11 @@ def junk():
     return rnd.choice(JUNK)
 
 
+def t(base):
+    """The same clock time written the ways agents and `date -Iseconds` write it (v2.5.2: zones crashed build_plan)."""
+    return rnd.choice([base, base + "+01:00", base + ":00+01:00", base + "Z", base + "+0100", base.replace("T", " ")])
+
+
 def plan():
     team = [{"name": rnd.choice(["Ada", "Bo", junk()]), "role": junk(), "hours": rnd.choice([16, junk()]), "rest": rnd.choice([[6, 9], junk()])} for _ in range(rnd.randint(0, 3))]
     tasks = []
@@ -38,7 +43,8 @@ def plan():
                       "milestone": rnd.choice(["skeleton", "real", "proof", "polish", "demo", junk()]), "done_when": junk(),
                       "status": rnd.choice(["todo", "doing", "done", junk()]), "hours_left": junk(), "not_before_h": junk()})
     p = {"goal": rnd.choice(["g", junk()]), "proof_number": rnd.choice([{"metric": "m", "baseline": "b"}, junk()]),
-         "timebox": rnd.choice([{"start": "2099-01-01T18:00", "freeze": "2099-01-02T09:00", "submit": "2099-01-02T15:00"}, junk()]),
+         "timebox": rnd.choice([{"start": "2099-01-01T18:00", "freeze": "2099-01-02T09:00", "submit": "2099-01-02T15:00"},
+                                {"start": t("2099-01-01T18:00"), "freeze": rnd.choice([t("2099-01-02T09:00"), junk()]), "submit": t("2099-01-02T15:00")}, junk()]),
          "team": rnd.choice([team, junk()]), "tasks": rnd.choice([tasks, junk()]), "cut_list": rnd.choice([["T1"], junk()]),
          "architecture": rnd.choice([{"pattern": junk(), "layers": rnd.choice([[{"name": "A", "tech": junk(), "components": junk(), "talks_to": rnd.choice([["A"], ["B"], junk()])}], junk()]),
                                       "flow": junk(), "decisions": rnd.choice([[{"choice": junk(), "why": junk()}], junk()]), "ai_role": junk(), "after_event": junk()}, junk()]),
@@ -65,8 +71,8 @@ for i in range(N):
     shutil.copy(os.path.join(SK, "examples/sample-output.md"), os.path.join(r, "report.md"))
     with open(os.path.join(r, "build", "build-plan.json"), "w") as f:
         json.dump(plan(), f)
-    for name, args in (("build_plan.py", [r, "--now", rnd.choice(["2099-01-01T20:00", "2098-01-01T00:00"])]),
-                       ("scaffold.py", [r, "--to", os.path.join(r, "repo"), "--build-started"]),
+    for name, args in (("build_plan.py", [r, "--now", rnd.choice(["2099-01-01T20:00", "2098-01-01T00:00", t("2099-01-01T20:00"), "idag 18:00"])]),
+                       ("scaffold.py", [r, "--to", os.path.join(r, "repo"), "--build-started", "--now", t("2099-01-01T20:00")]),
                        ("render_report.py", [r])):
         p = sh(name, *args)
         if "Traceback" in p.stderr:

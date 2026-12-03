@@ -5,8 +5,57 @@ belongs, or one object where a list belongs. Every field the scripts read goes t
 here, so a malformed value is dropped (and reported) instead of crashing the pipeline.
 """
 import re
+from datetime import datetime
 
 NOTES = []
+
+# Verifier statuses. Agents spell them many ways ("Not found", "NOT_FOUND", "refuted");
+# every spelling maps to one of four. An unknown status counts as not-found: a check that
+# did not confirm a quote must never let it through (fail closed).
+STATUS = {
+    "supported": ("supported", "verified", "confirmed", "found", "present", "ok", "true", "yes", "pass", "passed", "match", "matches"),
+    "not-found": ("not-found", "notfound", "not-present", "missing", "absent", "unsupported", "not-supported", "unverified",
+                  "not-verified", "unconfirmed", "no-match", "not-matched", "404", "410", "dead-link"),
+    "contradicted": ("contradicted", "contradicts", "refuted", "false", "incorrect", "wrong", "rejected", "fail", "failed",
+                     "mismatch", "no", "misquoted", "inaccurate"),
+    "blocked": ("blocked", "unreachable", "inaccessible", "could-not-open", "cannot-open", "paywall", "paywalled", "captcha",
+                "error", "timeout", "403", "429", "skipped", "not-checked", "unchecked"),
+}
+_STATUS = {w: k for k, ws in STATUS.items() for w in ws}
+
+
+def as_status(x, where=""):
+    """Map any spelling of a verifier status to supported / not-found / contradicted / blocked."""
+    raw = as_str(x)
+    key = re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+    if key in _STATUS:
+        return _STATUS[key]
+    for w in sorted(_STATUS, key=len, reverse=True):  # "blocked (403)", "not found on page"
+        if key.startswith(w + "-"):
+            return _STATUS[w]
+    note(f"{where}: unknown verifier status {raw!r} counted as not-found")
+    return "not-found"
+
+
+def parse_time(x):
+    """An ISO date-time as a naive local datetime, or None if it cannot be read.
+
+    Accepts '2026-12-04T19:30', '2026-12-04 19:30', and a time zone ('+01:00', '+0100', 'Z',
+    as `date -Iseconds` writes it). A time with a zone is converted to this computer's local
+    time, so times with and without a zone can be compared."""
+    if isinstance(x, datetime):
+        d = x
+    else:
+        t = as_str(x)
+        if not re.match(r"\d{4}-\d\d-\d\d", t):
+            return None
+        t = re.sub(r"[Zz]$", "+00:00", t)
+        t = re.sub(r"([+-]\d\d)(\d\d)$", r"\1:\2", t)
+        try:
+            d = datetime.fromisoformat(t)
+        except ValueError:
+            return None
+    return d.astimezone().replace(tzinfo=None) if d.tzinfo is not None else d
 
 
 def note(msg):
@@ -127,7 +176,7 @@ def evidence_doc(d, name):
     out["momentum"] = [{"name": as_str(m.get("name")), "momentum_hint": clip(to_num(m.get("momentum_hint")), where=f"{name}.momentum"),
                         "url": as_url(m.get("url")), "date": as_str(m.get("date")), "signal": as_str(m.get("signal"))}
                        for m in as_list(d.get("momentum"), f"{name}.momentum")]
-    out["checks"] = [{"url": as_url(c.get("url")), "status": as_str(c.get("status")).lower(),
+    out["checks"] = [{"url": as_url(c.get("url")), "status": as_status(c.get("status"), f"{name}.checks"),
                       "claim_or_quote": as_str(c.get("claim_or_quote"))} for c in as_list(d.get("checks"), f"{name}.checks")]
     # keep other role payloads (skeptic, market lists) for URL harvesting, minus 'blocked'
     for k, v in d.items():

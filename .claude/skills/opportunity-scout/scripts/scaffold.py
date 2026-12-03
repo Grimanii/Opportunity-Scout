@@ -18,6 +18,10 @@ import re
 import sys
 from datetime import datetime
 
+sys.dont_write_bytecode = True  # keep the installed skill folder free of __pycache__
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from normalize import parse_time  # noqa: E402
+
 
 
 def lst(x):
@@ -58,11 +62,10 @@ def main():
     if sched.get("errors"):
         sys.exit("build_plan.py reported errors; fix the plan first")
     tb = dct(plan.get("timebox"))
-    try:
-        start = datetime.fromisoformat(str(tb.get("start")))
-    except ValueError:
-        start = None
-    now = datetime.fromisoformat(a.now) if a.now else datetime.now()
+    start = parse_time(tb.get("start"))
+    now = parse_time(a.now) if a.now else datetime.now()
+    if not now:
+        sys.exit(f"--now must be an ISO time such as 2026-12-04T19:45 (got {a.now!r})")
     if start and now < start and not a.build_started:
         print(f"WAIT: the build starts {start.strftime('%a %d %b %H:%M')}. Many events allow only work done during the event, "
               "so the starter repo is created after that. Re-run then, or pass --build-started if it has started.")
