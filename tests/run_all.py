@@ -17,6 +17,7 @@ SUITES = [
     ("regress_v23", ["tests/regress_v23.py", KIT]),
     ("regress_v24", ["tests/regress_v24.py", KIT]),
     ("regress_v25", ["tests/regress_v25.py", KIT]),
+    ("regress_v252", ["tests/regress_v252.py", KIT]),
     ("fuzz", ["tests/fuzz.py", KIT]),
     ("fuzz_build", ["tests/fuzz_build.py", KIT]),
 ]

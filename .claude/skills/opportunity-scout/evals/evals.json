@@ -1,6 +1,6 @@
 {
  "skill_name": "opportunity-scout",
- "version": "2.5.1",
+ "version": "2.5.2",
  "trigger_evals": {
   "should_trigger": [
    "has anyone already built an app that predicts heat-pump failures?",
